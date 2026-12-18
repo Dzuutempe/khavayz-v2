@@ -15,6 +15,10 @@ jobs:
           mv Data.kt MainActivity.kt PlayerService.kt app/src/main/java/id/khavayz/
           mv AndroidManifest.xml app/src/main/
           mv app.gradle.kts app/build.gradle.kts
+          mkdir -p app/src/main/res/drawable app/src/main/res/drawable-nodpi app/src/main/res/mipmap-anydpi
+          mv ic_launcher_background.xml app/src/main/res/drawable/
+          mv ic_launcher_foreground.png app/src/main/res/drawable-nodpi/
+          mv ic_launcher.xml app/src/main/res/mipmap-anydpi/
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: Khavayz-apk, path: app/build/outputs/apk/debug/*.apk }
